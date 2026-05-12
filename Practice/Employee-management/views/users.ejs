@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Management</title>
+</head>
+<body>
+
+    <h1>Employee Management System</h1>
+
+
+    <!-- ADD EMPLOYEE -->
+    <form action="/users/add" method="POST">
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Employee Name"
+        >
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Employee Email"
+        >
+
+        <input
+            type="text"
+            name="department"
+            placeholder="Department"
+        >
+
+        <input
+            type="number"
+            name="salary"
+            placeholder="Salary"
+        >
+
+        <input
+            type="text"
+            name="designation"
+            placeholder="Designation"
+        >
+
+        <button type="submit">
+            Add Employee
+        </button>
+
+    </form>
+
+
+    <hr>
+
+
+    <!-- EMPLOYEE TABLE -->
+    <table border="1">
+
+        <thead>
+
+            <tr>
+
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Salary</th>
+                <th>Designation</th>
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            <% users.forEach((employee)=> { %>
+
+                <tr>
+
+                    <td><%= employee.name %></td>
+
+                    <td><%= employee.email %></td>
+
+                    <td><%= employee.department %></td>
+
+                    <td><%= employee.salary %></td>
+
+                    <td><%= employee.designation %></td>
+
+
+                    <td>
+
+                        <!-- DELETE -->
+                        <form
+                            action="/users/delete/<%= employee._id %>"
+                            method="POST"
+                        >
+
+                            <button type="submit">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+            <% }) %>
+
+        </tbody>
+
+    </table>
+
+</body>
+</html>
